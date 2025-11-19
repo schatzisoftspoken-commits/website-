@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pola Hidup Sehat — Aktivitas & Tracker</title>
+  <meta name="description" content="Panduan singkat & tracker aktivitas untuk pola hidup sehat: olahraga, makanan, tidur, kebiasaan harian." />
+  <style>
+    :root{
+      --bg:#f7fbff; --card:#ffffff; --accent:#2b8cff; --muted:#6b7280; --glass: rgba(255,255,255,0.7);
+      --radius:12px; --maxw:1000px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; background:linear-gradient(180deg,var(--bg),#eef6ff 60%);
+      color:#0f172a; display:flex; justify-content:center; padding:24px 16px;
+    }
+    .wrap{width:100%; max-width:var(--maxw);}
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex; gap:12px; align-items:center;
+    }
+    .logo{
+      width:54px; height:54px; border-radius:12px; background:linear-gradient(135deg,var(--accent),#6fb3ff);
+      display:flex; align-items:center; justify-content:center; color:white; font-weight:700; font-size:20px;
+      box-shadow: 0 6px 18px rgba(43,140,255,0.18);
+    }
+    h1{margin:0; font-size:18px;}
+    p.lead{margin:0; color:var(--muted); font-size:13px;}
+    nav{display:flex; gap:8px; align-items:center;}
+    nav a{padding:8px 12px; text-decoration:none; color:var(--accent); border-radius:8px; font-weight:600;}
+    main{display:grid; grid-template-columns: 1fr 340px; gap:18px; align-items:start;}
+    @media (max-width:900px){ main{grid-template-columns:1fr;} nav{display:none} .logo{width:44px;height:44px}}
+    .card{background:var(--card); border-radius:var(--radius); padding:16px; box-shadow:0 6px 18px rgba(15,23,42,0.06);}
+    .hero{display:flex; gap:16px; align-items:center;}
+    .hero-content{flex:1}
+    .actions{display:flex; gap:8px; margin-top:12px;}
+    .btn{background:var(--accent); color:white; border:none; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:700;}
+    .btn-outline{background:transparent; border:2px solid rgba(43,140,255,0.12); color:var(--accent); font-weight:700}
+    .section-title{display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;}
+    .grid{display:grid; gap:12px;}
+    .activities{display:grid; grid-template-columns:repeat(2,1fr); gap:12px;}
+    @media (max-width:500px){ .activities{grid-template-columns:1fr} }
+    .activity{
+      padding:12px; border-radius:10px; background:linear-gradient(180deg, rgba(43,140,255,0.06), rgba(43,140,255,0.02));
+      border:1px solid rgba(43,140,255,0.06);
+    }
+    .activity h4{margin:6px 0 0 0;}
+    .tips li{margin-bottom:8px; color:var(--muted)}
+    .tracker-list{display:flex; flex-direction:column; gap:8px}
+    .tracker-item{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px; border-radius:8px; background:var(--glass)}
+    input[type="text"], textarea, select{width:100%; padding:10px; border-radius:8px; border:1px solid #e6eefb; background:white}
+    footer{margin-top:18px; text-align:center; color:var(--muted); font-size:13px}
+    .small{font-size:13px; color:var(--muted)}
+    /* progress */
+    .progress{height:10px; background:#e8f2ff; border-radius:999px; overflow:hidden}
+    .progress > i{display:block; height:100%; background:linear-gradient(90deg,var(--accent), #69c0ff); width:0%;}
+    .muted{color:var(--muted)}
+    .chip{display:inline-block; padding:6px 8px; border-radius:999px; background:#f1f7ff; color:var(--accent); font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">PH</div>
+        <div>
+          <h1>Pola Hidup Sehat</h1>
+          <p class="lead">Aktivitas, tips, dan tracker sederhana untuk sehat setiap hari</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#aktivitas">Aktivitas</a>
+        <a href="#rencana">Rencana</a>
+        <a href="#tracker">Tracker</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+    </header>
+
+    <main>
+      <section>
+        <div class="card hero">
+          <div class="hero-content">
+            <h2>Mulai hidup sehat hari ini</h2>
+            <p class="muted">Panduan singkat, aktivitas harian, dan tracker untuk membantu kamu membangun kebiasaan sehat.</p>
+
+            <div style="display:flex; gap:12px; margin-top:14px;">
+              <button class="btn" id="startWalk">Mulai Jalan 10 menit</button>
+              <button class="btn btn-outline" id="addHabitBtn">Tambah Kebiasaan</button>
+            </div>
+
+            <div style="margin-top:14px;">
+              <div class="section-title"><strong>Progress Harian</strong><span class="small" id="progressLabel">0 / 3</span></div>
+              <div class="progress"><i id="progressBar"></i></div>
+            </div>
+          </div>
+          <div style="width:220px;text-align:center">
+            <div style="font-weight:800;font-size:26px">Sehat</div>
+            <div class="muted small" style="margin-top:6px">Sedikit langkah tiap hari lebih baik daripada tidak sama sekali</div>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="card" id="aktivitas">
+          <div class="section-title">
+            <strong>Aktivitas Sehat</strong>
+            <span class="chip">Praktis</span>
+          </div>
+          <div class="activities">
+            <div class="activity">
+              <div style="font-size:24px">🚶</div>
+              <h4>Jalan Cepat</h4>
+              <p class="muted">10–30 menit jalan cepat setiap hari membantu sirkulasi dan mood.</p>
+            </div>
+            <div class="activity">
+              <div style="font-size:24px">🏋️</div>
+              <h4>Latihan Kekuatan</h4>
+              <p class="muted">2–3x seminggu: squat, push-up, plank — meningkatkan otot & metabolisme.</p>
+            </div>
+            <div class="activity">
+              <div style="font-size:24px">🧘</div>
+              <h4>Stretching / Yoga</h4>
+              <p class="muted">10 menit peregangan di pagi/akhir hari mengurangi ketegangan.</p>
+            </div>
+            <div class="activity">
+              <div style="font-size:24px">💧</div>
+              <h4>Cukup Hidrasi</h4>
+              <p class="muted">Target: 8 gelas (sesuaikan dengan aktivitas & iklim).</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="card" id="rencana">
+          <div class="section-title">
+            <strong>Rencana Makan Sederhana</strong>
+            <span class="small muted">Contoh praktis</span>
+          </div>
+          <div class="grid">
+            <div>
+              <h4>Sarapan</h4>
+              <p class="muted">Oat + buah + kacang atau roti gandum + telur rebus.</p>
+            </div>
+            <div>
+              <h4>Makan Siang</h4>
+              <p class="muted">Nasi merah / kentang + sayur + protein (ikan/tempe/ayam).</p>
+            </div>
+            <div>
+              <h4>Camilan</h4>
+              <p class="muted">Buah, yoghurt, atau kacang tanpa garam.</p>
+            </div>
+            <div>
+              <h4>Makan Malam</h4>
+              <p class="muted">Porsi lebih kecil, banyak sayur, hindari makan berat sebelum tidur.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="card">
+          <div class="section-title"><strong>Tips Tidur & Pemulihan</strong><span class="small muted">Kualitas > durasi</span></div>
+          <ul class="tips">
+            <li>Tidur teratur: bangun & tidur di waktu yang konsisten.</li>
+            <li>Matikan layar 30 menit sebelum tidur, suasana tenang & gelap.</li>
+            <li>Jika lelah, istirahat singkat 10–20 menit (power nap).</li>
+          </ul>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="card" id="kontak">
+          <div class="section-title"><strong>Kontak & Sumber</strong><span class="small muted">Referensi singkat</span></div>
+          <p class="muted">Website ini adalah panduan umum — untuk rekomendasi personal (kondisi medis, cedera), konsultasikan profesional kesehatan.</p>
+          <p class="small muted">Ingin menambahkan artikel atau resep? Edit file <code>index.html</code>.</p>
+        </div>
+      </section>
+
+      <!-- Sidebar -->
+      <aside>
+        <div class="card">
+          <div class="section-title"><strong>Tracker Harian</strong><span class="small muted">Simpan di browser</span></div>
+          <div class="tracker-list" id="trackerList">
+            <!-- items populated by JS -->
+          </div>
+
+          <form id="habitForm" style="margin-top:12px">
+            <input type="text" id="habitInput" placeholder="Nama kebiasaan (mis. Jalan 10 menit)" required />
+            <div style="display:flex; gap:8px; margin-top:8px">
+              <button class="btn" type="submit">Tambah</button>
+              <button type="button" class="btn btn-outline" id="clearTracker">Reset</button>
+            </div>
+          </form>
+
+          <div style="margin-top:12px;">
+            <div class="section-title"><strong>Statistik Mingguan</strong><span class="small muted" id="weekLabel">Minggu ini</span></div>
+            <div class="small muted">Kebiasaan selesai: <strong id="doneCount">0</strong></div>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="card">
+          <div class="section-title"><strong>Quick Guide</strong><span class="small muted">Langkah</span></div>
+          <ol class="small muted">
+            <li>Tambahkan kebiasaan yang ingin dibangun.</li>
+            <li>Centang saat selesai — progress naik.</li>
+            <li>Gunakan Reset untuk mulai hari baru.</li>
+          </ol>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div class="small muted">© <span id="year"></span> Pola Hidup Sehat — Buatanmu</div>
+    </footer>
+  </div>
+
+  <script>
+    // Simple tracker using localStorage
+    const LS_KEY = 'ph-habits-v1';
+    const progressBar = document.getElementById('progressBar');
+    const progressLabel = document.getElementById('progressLabel');
+    const trackerList = document.getElementById('trackerList');
+    const habitForm = document.getElementById('habitForm');
+    const habitInput = document.getElementById('habitInput');
+    const doneCountEl = document.getElementById('doneCount');
+    const yearEl = document.getElementById('year');
+
+    yearEl.textContent = new Date().getFullYear();
+
+    function loadHabits(){
+      try{
+        const raw = localStorage.getItem(LS_KEY);
+        return raw ? JSON.parse(raw) : defaultHabits();
+      } catch(e){
+        return defaultHabits();
+      }
+    }
+    function defaultHabits(){
+      return [
+        {id: idNow(), title: 'Jalan 10 menit', done:false},
+        {id: idNow()+1, title: 'Minum 8 gelas', done:false},
+        {id: idNow()+2, title: 'Tidur cukup', done:false},
+      ];
+    }
+    function idNow(){ return Date.now() + Math.floor(Math.random()*1000) }
+
+    let habits = loadHabits();
+    function saveHabits(){ localStorage.setItem(LS_KEY, JSON.stringify(habits)); renderHabits(); updateProgress(); }
+
+    function renderHabits(){
+      trackerList.innerHTML = '';
+      if(habits.length === 0){
+        trackerList.innerHTML = '<div class="muted small">Belum ada kebiasaan — tambahkan dulu.</div>';
+        return;
+      }
+      habits.forEach(h=>{
+        const wrap = document.createElement('div'); wrap.className = 'tracker-item';
+        const left = document.createElement('div');
+        left.style.display='flex'; left.style.alignItems='center'; left.style.gap='8px';
+        const chk = document.createElement('input'); chk.type='checkbox'; chk.checked = !!h.done;
+        chk.addEventListener('change', ()=>{ h.done = chk.checked; saveHabits(); });
+        const title = document.createElement('div'); title.textContent = h.title;
+        title.style.fontWeight='700';
+        left.appendChild(chk); left.appendChild(title);
+
+        const right = document.createElement('div'); right.style.display='flex'; right.style.gap='8px';
+        const btnDel = document.createElement('button'); btnDel.textContent='Hapus'; btnDel.className='btn btn-outline';
+        btnDel.style.padding='6px 8px'; btnDel.addEventListener('click', ()=>{
+          habits = habits.filter(x=>x.id !== h.id); saveHabits();
+        });
+        right.appendChild(btnDel);
+        wrap.appendChild(left); wrap.appendChild(right);
+        trackerList.appendChild(wrap);
+      });
+
+      // small spacing at bottom
+      const spacer = document.createElement('div'); spacer.style.height='6px';
+      trackerList.appendChild(spacer);
+    }
+
+    function updateProgress(){
+      const total = habits.length || 1;
+      const done = habits.filter(h=>h.done).length;
+      const percent = Math.round((done / total) * 100);
+      progressBar.style.width = percent + '%';
+      progressLabel.textContent = `${done} / ${total}`;
+      doneCountEl.textContent = done;
+    }
+
+    habitForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const v = habitInput.value.trim();
+      if(!v) return;
+      habits.push({id: idNow(), title: v, done:false});
+      habitInput.value=''; saveHabits();
+      // focus back for quick add
+      habitInput.focus();
+    });
+
+    document.getElementById('clearTracker').addEventListener('click', ()=>{
+      if(confirm('Reset semua kebiasaan? Ini akan menghapus kebiasaan di browser ini.')) {
+        habits = []; saveHabits();
+      }
+    });
+
+    document.getElementById('addHabitBtn').addEventListener('click', ()=> habitInput.focus());
+
+    // quick starter: simulate walking button (toggle first habit done)
+    document.getElementById('startWalk').addEventListener('click', ()=>{
+      if(habits.length > 0){
+        habits[0].done = true; saveHabits();
+        // small animation hint
+        alert('Bagus! Jalan 10 menit tercatat — lanjutkan!');
+      } else {
+        alert('Tambahkan kebiasaan dulu.');
+      }
+    });
+
+    // init
+    renderHabits();
+    updateProgress();
+
+    // Optional: reset daily (keep simple) -> if date changed since last save, unset all done
+    (function dailyResetIfNeeded(){
+      const KEY_DATE = 'ph-last-date';
+      const last = localStorage.getItem(KEY_DATE);
+      const today = new Date().toISOString().slice(0,10);
+      if(last !== today){
+        // unset done flags but keep habits list
+        habits = loadHabits().map(h => ({...h, done:false}));
+        localStorage.setItem(KEY_DATE, today);
+        saveHabits();
+      }
+    })();
+  </script>
+</body>
+</html>
